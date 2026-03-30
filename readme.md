@@ -18,7 +18,17 @@ MongoDB (document store), spaCy (NLP), and Neo4j (graph database).
 
 ## Setup
 
-### 1. Start the databases
+### 1. Configure environment variables
+
+Copy the example file and fill in your credentials:
+
+```bash
+cp .env.example .env
+```
+
+The `.env` file is listed in `.gitignore` and must never be committed to version control.
+
+### 2. Start the databases
 
 ```bash
 docker compose up -d
@@ -28,14 +38,14 @@ Wait ~15 seconds for Neo4j to fully start, then verify:
 - MongoDB: `mongosh "mongodb://admin:admin123@localhost:27017/"`
 - Neo4j browser: http://localhost:7474  (login: neo4j / neo4j123)
 
-### 2. Install Python dependencies
+### 3. Install Python dependencies
 
 ```bash
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
-### 3. Run the full pipeline
+### 4. Run the full pipeline
 
 ```bash
 python run_pipeline.py
@@ -163,7 +173,9 @@ pipeline/
 │   └── query_demo.py        # Step 4
 ├── docker-compose.yml
 ├── requirements.txt
-├── .env
+├── .env.example             # Commit this — no real credentials
+├── .gitignore
+├── appearsin40movies.png
 ├── run_pipeline.py
 └── README.md
 ```
