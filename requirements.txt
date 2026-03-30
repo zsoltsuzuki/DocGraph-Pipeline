@@ -1,0 +1,5 @@
+pymongo==4.7.2
+neo4j==5.20.0
+spacy==3.8.14
+pandas==3.0.1
+python-dotenv==1.0.1
